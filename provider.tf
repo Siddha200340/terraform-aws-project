@@ -1,0 +1,18 @@
+terraform {
+    required_providers {
+        aws = {
+            source = "hashicorp/aws"
+            version = "~> 5.0"
+        }
+    }
+    required_version = ">= 1.6.0"
+}
+
+provider "aws" {
+    region = var.aws_region
+}
+
+resource "aws_key_pair" "project_key" {
+  key_name   = "${var.project_name}-key"
+  public_key = file("~/.ssh/id_rsa.pub")
+}
